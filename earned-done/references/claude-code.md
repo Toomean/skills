@@ -32,6 +32,13 @@ Read this file only when the current provider is Claude Code.
   AskUserQuestion and may retain Agent until the nesting limit.
   Bound nesting and fan-out in the brief.
 - Require each delegate to return its final report to the orchestrator.
+- **Include the relevant precautions in each delegate brief.**
+  - Set a length limit for the final report. Long reports can arrive truncated, and file writes may
+    be unavailable. If needed and available, use `SendMessage` for labelled parts before the final
+    message. Identify any cuts. Treat delivery as incomplete until all required findings and
+    evidence arrive.
+  - Wait for finite background work the result depends on. For a persistent service, check
+    readiness. Do not rely on a completion notice to wake an idle delegate.
 - If a delegate is idle without a delivered report, request delivery once through a supported
   message or resume channel before replacing its lane. An empty mailbox is not a review result.
 - Set delegation authority explicitly in each brief. Apply the finite role and delivery rules in
