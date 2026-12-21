@@ -4,68 +4,58 @@ Read this file only when the current provider is Claude Code.
 
 ## Invocation and task input
 
-- Explicit invocation: `/earned-done <project-path> <task…>`.
-- Treat appended `ARGUMENTS` as task input when the harness supplies them.
-- If invoked without arguments, obtain the project path and task from the user's next message.
+- Invoke as `/earned-done <project-path> <task…>` when the skill is installed under that name.
+- Treat supplied `$ARGUMENTS` as task input. If none are supplied, use the user's next message for
+  the path and task.
 
 ## Orchestration
 
-- Use the Agent tool for implementer, reviewer, and validator roles.
-- If this harness natively exposes an already-authorized different-family subagent, assign it to one
-  already-planned read-only reviewer slot under [C2](../SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available).
-  Never increase reviewer count or fan-out for family diversity. Do not launch another provider CLI
-  or inspect account state to manufacture that capability.
-- Prefer read-only Explore agents for investigation and review.
-- Use explicit worktree isolation for any delegate that must mutate files. The worktree branches
-  from the repository's DEFAULT branch, not from the session's HEAD — a delegate can otherwise
-  review or patch a tree that is not the one under discussion. State the intended base explicitly.
-- **Verify placement and tools live.** Foreground/background behavior depends on the current mode
-  and version; do not predict it from the prompt. Before relying on placement or nested work, check
-  the live mode and the [Claude capability catalog](../capabilities/claude-code.md). A background agent has a reduced tool set:
-  AskUserQuestion is absent, while Agent may remain available below the nesting limit. Restrict
-  fan-out explicitly; background mode is not a no-delegation boundary.
-- **Pick the agent type by whether you may need to chase the report.** Explore and Plan are
-  one-shot: not resumable, not messageable, and they skip project instruction files (Explore
-  inherits the session model, capped at Opus). Treat them as fire-and-forget. For any role whose
-  report you might have to chase or extend, use general-purpose or a custom agent type, and use
-  SendMessage/resume when an idle delegate has not delivered.
-- **Budget a delegate-delivery check into the plan.** If an idle delegate has not returned its
-  report, request delivery once before replacing the lane; distinguish an empty mailbox from a
-  completed review.
+- Use the Agent tool for authorized roles under
+  [C2](../SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available) and
+  [W3](../SKILL.md#per-task-workflow). Give independent reviewers a fresh context and the frozen
+  artifact.
+- Use built-in Explore or Plan for bounded research when their [tools and startup
+  context](https://code.claude.com/docs/en/sub-agents#built-in-subagents) fit. They start without
+  `CLAUDE.md` and the Git status snapshot. Path rules can still load when matching files are used.
+  Their type names alone do not enforce read-only behavior because they can run tools. Restrict
+  tools and permissions where needed.
+- Explore and Plan may finish without a resume ID. Use general-purpose or a custom agent when a
+  follow-up may be needed. [Resume by
+  ID](https://code.claude.com/docs/en/sub-agents#resume-subagents) when the channel is available.
+- Use explicit [worktree
+  isolation](https://code.claude.com/docs/en/worktrees#isolate-subagents-with-worktrees) before any
+  delegate mutates files. The usual base is the remote default branch, while `worktree.baseRef` can
+  select local `HEAD` and some cases fall back. Verify the actual base and diff before relying on
+  it.
+- Check the current placement and tool set before depending on background execution. [Background
+  agents](https://code.claude.com/docs/en/sub-agents#run-subagents-in-foreground-or-background) lack
+  AskUserQuestion and may retain Agent until the nesting limit.
+  Bound nesting and fan-out in the brief.
 - Require each delegate to return its final report to the orchestrator.
-- Cap fan-out explicitly: say in the prompt whether the delegate may spawn its own delegates.
-- Use AskUserQuestion only for a real owner decision that changes the work.
+- If a delegate is idle without a delivered report, request delivery once through a supported
+  message or resume channel before replacing its lane. An empty mailbox is not a review result.
+- Set delegation authority explicitly in each brief. Apply the finite role and delivery rules in
+  [C2](../SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available).
+- Choose the simplest available Agent type that can finish and deliver the assigned role.
+  A named lens sets search emphasis and does not limit material findings. A separate agent
+  context supports independent judgment. A skill with `context: fork` gets the skill task
+  without the main dialogue, while a [conversation
+  fork](https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation)
+  inherits it. Confirm the context before using either for review.
+- Use AskUserQuestion for a genuine owner decision.
 
-## Maintainer-tested model routing (optional)
+## Model routing
 
-Apply [model routing](model-routing.md); the mapping below does not override that reference's
-controller and advisor-authority invariants.
-
-This dated 2026-08-11 profile records a tested preference, not a universal requirement. A user or
-project may replace it; live capability and the complete single-provider floor come first.
-
-- Route implementation and fresh-context code review to Opus 5. Give review a frozen diff and an
-  independent context when another Opus pass authored the code.
-- Route bounded architecture/simplicity/dissent and deliberation to Fable 5. Claude Code's named
-  Advisor may implement this semantic role only when the live main/advisor pairing supports Fable
-  and independence is not required: it receives the full current conversation, so it is not a
-  fresh-context reviewer. Otherwise use a model-selected subagent. Consult the Claude
-  capability catalog before selecting the mechanism, model, and budget.
-- Keep one implementation pass and one bounded quality-fix pass. Classify capacity/auth/tool/infra
-  failures separately; they change the execution route rather than consuming the quality pass.
-- If Opus or Fable is unavailable, fill every role with an available Claude-family model or
-  [C2](../SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available)'s main-agent
-  floor and report the changed lens/cost. A native different-family reviewer remains optional.
+Apply the [shared routing rule](model-routing.md). Check [model
+configuration](https://code.claude.com/docs/en/model-config) when selection or resolution matters.
 
 ## Capabilities to consider at plan time
 
-Read the Claude capability catalog at plan time. It preserves the full use-when catalog for
-orchestration, scheduling, skills, hooks, interaction, and memory.
+Read the [Claude capability catalog](../capabilities/claude-code.md) for use-when prompts.
 
 ## Project knowledge and configuration
 
-- Project facts may use Claude Code project memory under
-  `~/.claude/projects/<project>/memory/`, indexed by `MEMORY.md`. Only the first ~200 lines /
-  ~25 KB of that index are loaded — keep it an index, not a store.
-- Project instructions belong in the project's `CLAUDE.md` or `.claude/rules/`.
-- Claude Code hook wiring belongs in `.claude/settings*.json`.
+- Keep standing project instructions in `CLAUDE.md` or `.claude/rules/` and use project memory only
+  when authorized. See [memory and instruction loading](https://code.claude.com/docs/en/memory).
+- Hook configuration belongs in `.claude/settings*.json`. Verify enforcement with the [hook
+  contract](https://code.claude.com/docs/en/hooks) and a positive control.

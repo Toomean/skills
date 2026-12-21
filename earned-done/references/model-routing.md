@@ -3,8 +3,19 @@
 ## 1. What are we optimizing for?
 
 Use this at [W1](../SKILL.md#per-task-workflow) when substantive work can use multiple models,
-agents, expensive waves, or a shared provider pool. Model names and invocation details belong in
-the selected provider adapter.
+agents, expensive waves, or a shared provider pool. Choose each role by task fit, then select
+a model and effort from the controls already exposed and authorized in the current provider.
+
+User and project preferences are optional within those choices. If no model or effort control is
+exposed and no choice is pinned, use the provider default. If an optional preference is
+unavailable, use an authorized single-provider fallback under [C2](../SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available)
+and report the changed lens and cost, or that cost is unknown. Respect explicit requirements.
+
+Distinguish an alias or requested setting from the resolved model ID and actual effort. Record
+UNKNOWN when resolution is hidden. A different or unknown resolution does not satisfy a required
+or pinned choice, especially in a study. Report the unsatisfied constraint instead of silently
+substituting. A model guide describes options. It cannot confirm live access. Do not probe a
+provider beyond exposed authorized controls or infer price from a name or tier.
 
 Optimize in this order:
 
@@ -35,13 +46,17 @@ Before routing, the controller checks:
   security/concurrency/measurement.
 - Specification: exact acceptance gate or unresolved product/architecture ambiguity.
 - Evidence: frozen diff, runtime claim, affected test selector, and review evidence mode.
-- Resources: available models, provider pool, completion reserve, and durable checkpoint.
+- Resources: exposed and authorized models and effort settings, provider pool, completion
+  reserve, and durable checkpoint.
 - Previous outcome: delivered, product/test failure, model-quality failure, or infrastructure.
 
-Give exact, bounded work to an efficient implementer with a finite pass cap. Send ambiguity and
-architecture to stronger reasoning or advice before writing more code. Reserve an empirical slot
-for runtime and high-risk claims; cost pressure cannot close an open behavior question. Use
-efficient models for mechanical volume only with explicit scope and content-preservation gates.
+Give exact, bounded work to an efficient implementer. Send ambiguity and architecture to
+stronger reasoning or advice before writing more code. Give frozen-diff review to a fresh,
+independent context with enough capability for the risk. Reserve an empirical slot for runtime
+and high-risk claims. Use efficient models for mechanical volume with explicit scope and
+content-preservation gates. Cap each author at one implementation pass and one bounded quality
+repair pass. A capacity, authorization, tool, or infrastructure failure does not consume that
+repair pass. Cost pressure cannot close an open behavior question.
 
 ## 3. How do we protect capacity and independence?
 
@@ -75,10 +90,11 @@ suggest a routing note; the controller decides.
 
 ## 5. What do we record throughout the task?
 
-For substantive tasks, record task class, controller, role→model/effort, empirical mode,
-expensive-wave cap, completion reserve, fallback, and named degradation. One sentence suffices
-for a tiny task, but [C1](../SKILL.md#core-rule-c1-empirical-verification-before-claim),
-[C2](../SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available), and mandatory risk gates still apply.
+For substantive tasks, record task class, controller, role→model/effort, actual resolution when
+it matters, empirical mode, expensive-wave cap, completion reserve, fallback, and named
+degradation. One sentence suffices for a tiny task, but [C1](../SKILL.md#core-rule-c1-empirical-verification-before-claim),
+[C2](../SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available), and mandatory
+risk gates still apply.
 
 For material multi-model comparisons only, record model or family, primary emphasis, findings
 within and beyond it, validated overlap and unique findings, completed waves, and accepted
