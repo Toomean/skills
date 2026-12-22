@@ -1,7 +1,9 @@
 # Code review — playbook
 
 How to RUN a review (PR review or review-fix). [ReviewTaste](ReviewTaste.md) is the taste layer —
-what to look for; this file is the process layer. The core rules —
+what to look for; [ReviewLegibility](ReviewLegibility.md) adds prompts, not gates, for defects that
+keep a cold reader from understanding or verifying the change; this file is the process layer. The
+core rules —
 [independent roles and delegation](SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available),
 [empirical verification](SKILL.md#core-rule-c1-empirical-verification-before-claim), and the
 [independent validator](SKILL.md#independent-validator-rule) — still govern; this playbook sharpens

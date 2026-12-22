@@ -245,7 +245,8 @@
   - **Reviewer #1: technical correctness** — inspect bugs, runtime behavior, and edge cases; be
     paranoid, hunt for errors, and cite file:line.
   - **Reviewer #2: review intent + cleanup** — does this address the original concern without
-    unrelated scope creep? Check [Comment quality](ReviewTaste.md#comment-quality).
+    unrelated scope creep? Check [Comment quality](ReviewTaste.md#comment-quality) and look through
+    [ReviewLegibility](ReviewLegibility.md): can a cold reader understand why this change exists?
   - **Finite role accounting:** fit each required risk lens into those two contexts when independence
     and expertise are compatible. Add a context only when required independence or expertise cannot
     fit the two defaults, and name that reason in the plan; a label alone adds no reviewer or wave.
@@ -313,7 +314,9 @@
   it at the START of any review task (PR review or review-fix). Split of roles:
   [ReviewTaste](ReviewTaste.md)
   = what to look for (taste layers); `CodeReview.md` = how to run the review (order of operations,
-  independence rules, evidence standards, delivery format).
+  independence rules, evidence standards, delivery format);
+  [ReviewLegibility](ReviewLegibility.md) = prompts, not gates, for defects that keep a cold reader
+  from understanding why the change exists or verifying it.
 
 "S9 — ReviewTaste write-time guidance": |-
   `ReviewTaste.md` documents six review layers. Read it. Internalize the
@@ -361,7 +364,7 @@
   project belongs in this skill — surface it for the user to fold in. Routing inside the skill:
   project-specific → authorized project knowledge; instrument-generic (shell/git/infra/harness) →
   Instrument traps; process/collaboration → the main sections here and the satellites
-  (`CodeReview.md`, `ReviewTaste.md`).
+  (`CodeReview.md`, `ReviewTaste.md`, `ReviewLegibility.md`).
 
 "S13 — Evolution": |-
   Evolve this protocol from observed failures, not speculative completeness. Keep reproduction

@@ -5,7 +5,7 @@ description: Evidence-first orchestration and review for coding agents. Use for 
 
 # Earned Done
 
-Protocol revision: 2026-12-21-r033. Rules carry stable IDs (**C#** core rule, **T#** trap,
+Protocol revision: 2026-12-21-r034. Rules carry stable IDs (**C#** core rule, **T#** trap,
 **W#** workflow step); a deleted rule retires its ID forever.
 
 This skill is the portable, project-agnostic protocol — how we work, not facts about any one
@@ -166,7 +166,8 @@ artifact; once it does, the full change-producing sequence applies.
    - **Reviewer #1: technical correctness** — inspect bugs, runtime behavior, and edge cases; be
      paranoid, hunt for errors, and cite file:line.
    - **Reviewer #2: review intent + cleanup** — does this address the original concern without
-     unrelated scope creep? Check [Comment quality](ReviewTaste.md#comment-quality).
+     unrelated scope creep? Check [Comment quality](ReviewTaste.md#comment-quality) and look through
+     [ReviewLegibility](ReviewLegibility.md): can a cold reader understand why this change exists?
    - **Finite role accounting:** fit each required risk lens into those two contexts when independence
      and expertise are compatible. Add a context only when required independence or expertise cannot
      fit the two defaults, and name that reason in the plan; a label alone adds no reviewer or wave.
@@ -285,7 +286,9 @@ Review is the dominant task type; its full playbook lives in `CodeReview.md` (in
 it at the START of any review task (PR review or review-fix). Split of roles:
 [ReviewTaste](ReviewTaste.md)
 = what to look for (taste layers); `CodeReview.md` = how to run the review (order of operations,
-independence rules, evidence standards, delivery format).
+independence rules, evidence standards, delivery format);
+[ReviewLegibility](ReviewLegibility.md) = prompts, not gates, for defects that keep a cold reader
+from understanding why the change exists or verifying it.
 
 ## Review taste — apply at write-time, not just review-time
 
@@ -337,7 +340,7 @@ persistence. Don't duplicate standing project instructions. A lesson general eno
 project belongs in this skill — surface it for the user to fold in. Routing inside the skill:
 project-specific → authorized project knowledge; instrument-generic (shell/git/infra/harness) →
 Instrument traps; process/collaboration → the main sections here and the satellites
-(`CodeReview.md`, `ReviewTaste.md`).
+(`CodeReview.md`, `ReviewTaste.md`, `ReviewLegibility.md`).
 
 ## Evolution
 
