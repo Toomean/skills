@@ -5,7 +5,7 @@ description: Evidence-first orchestration and review for coding agents. Use for 
 
 # Earned Done
 
-Protocol revision: 2026-08-31-r030. Rules carry stable IDs (**C#** core rule, **T#** trap,
+Protocol revision: 2026-12-21-r033. Rules carry stable IDs (**C#** core rule, **T#** trap,
 **W#** workflow step); a deleted rule retires its ID forever.
 
 This skill is the portable, project-agnostic protocol — how we work, not facts about any one
@@ -274,7 +274,10 @@ These cover shell, Git, infrastructure, and harness failures.
     the chokepoint ran. Prefer deterministic, count-based controls over timing or mtime guesses.
     In multi-command shell probes, use task-specific variable names; do not assign shell-reserved or
     special parameters (for example zsh `path`, which rewrites `PATH`), and select an explicit shell
-    when semantics matter.
+    when semantics matter. In zsh, brace a variable before a colon (`${var}:…`) and avoid relying on
+    implicit word splitting. `pgrep -f` and `pkill -f` can match the invoking shell. A search such as
+    `pgrep -f '[n]ame'` avoids that match only if the plain name is absent from the rest of the
+    command. Verify a process belongs to the task before stopping it, even with a bracketed search.
 
 ## Code review — see [CodeReview](CodeReview.md)
 

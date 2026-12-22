@@ -201,7 +201,10 @@
   the chokepoint ran. Prefer deterministic, count-based controls over timing or mtime guesses.
   In multi-command shell probes, use task-specific variable names; do not assign shell-reserved or
   special parameters (for example zsh `path`, which rewrites `PATH`), and select an explicit shell
-  when semantics matter.
+  when semantics matter. In zsh, brace a variable before a colon (`${var}:…`) and avoid relying on
+  implicit word splitting. `pgrep -f` and `pkill -f` can match the invoking shell. A search such as
+  `pgrep -f '[n]ame'` avoids that match only if the plain name is absent from the rest of the
+  command. Verify a process belongs to the task before stopping it, even with a bracketed search.
 
 "S5 — Workflow scope": |-
   The numbered [W1]-[W8] sequence applies to a task that authors or changes a repository artifact

@@ -14,7 +14,7 @@ description: Evidence-first orchestration and review for coding agents. Use for 
 
 # Earned Done
 
-Protocol revision: 2026-08-31-r030. ${rules["S15 — Stable IDs and retirement"]}
+Protocol revision: 2026-12-21-r033. ${rules["S15 — Stable IDs and retirement"]}
 
 ${rules["S1 — Portable scope"]}
 
