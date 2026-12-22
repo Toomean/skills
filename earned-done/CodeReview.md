@@ -1,7 +1,9 @@
 # Code review — playbook
 
 How to RUN a review (PR review or review-fix). [ReviewTaste](ReviewTaste.md) is the taste layer —
-what to look for; this file is the process layer. The core rules —
+what to look for; [ReviewLegibility](ReviewLegibility.md) adds prompts, not gates, for defects that
+keep a cold reader from understanding or verifying the change; this file is the process layer. The
+core rules —
 [independent roles and delegation](SKILL.md#core-rule-c2-preserve-independent-roles-delegate-when-available),
 [empirical verification](SKILL.md#core-rule-c1-empirical-verification-before-claim), and the
 [independent validator](SKILL.md#independent-validator-rule) — still govern; this playbook sharpens
@@ -118,7 +120,10 @@ source of truth). After such an agent returns, `git status` + `git log` +
    glance, not only step 10. On another forge, use its native CI surface; when no CI surface is
    reachable, record that limitation instead of manufacturing a green signal. A red check
    concentrated on the touched feature is evidence that changes severity and reviewer prompts.
-   Step 10's pre-delivery self-check stays.
+   Use terminal results for claims about checks that ran. Pending, cancelled, or skipped checks,
+   including non-test gates, provide no passing evidence. Before calling a failure flaky,
+   inherited, or unrelated, inspect its log, failing test names when present, and first relevant
+   error.
 
 4. **Draft findings INDEPENDENTLY — do not read existing PR threads first.** Reading bot/human
    reviews before drafting anchors mine and turns it into a second opinion. The deliverable is a coherent standalone
@@ -134,8 +139,9 @@ source of truth). After such an agent returns, `git status` + `git log` +
    - behavior defect → a red repro on the reviewed tree;
    - claimed fix or regression guard → green → revert/mutate the mechanism → expected test red →
      restore → green;
-   - test-coverage finding → a targeted mutation that survives the cited tests (otherwise it is a
-     static coverage guess);
+   - test-coverage finding → a targeted mutation with the same relevant tests passing on clean
+     and mutated code, plus a demonstrated observable difference on a realistically reachable
+     production or supported contract path. Unrelated failures must not obscure the comparison.
    - inherited/pre-existing mechanism → step 6's zero-PR control;
    - deny/security boundary → [T14](SKILL.md#instrument-traps)'s live positive control plus the
      adjudicator's own evidence.
@@ -143,10 +149,13 @@ source of truth). After such an agent returns, `git status` + `git log` +
    mutation/control used. These controls are what distinguish a plausible explanation from a
    review finding.
 
-6. **"Pre-existing" classification needs a CONTROL repro.** If a finding is filed as inherited
-   ("the mechanism predates this PR"), run the same repro with ZERO PR code (e.g. the plain
-   setter instead of the new entry point). Reproduces identically → "pre-existing" is proven, not
-   argued.
+6. **Attribution needs a comparable CONTROL repro.** For a pre-existing claim, run a comparable
+   repro with ZERO PR code (e.g. the plain setter instead of the new entry point). Compare the same
+   observable for each affected consumer under matched conditions. An identical consequence supports
+   a pre-existing claim. To call an effect introduced or increased, show a new or greater consequence
+   than in the matched control and trace it to the change. A failing head or version difference alone
+   does not establish origin. If the control cannot run or is incomparable, report the demonstrated
+   defect with its origin open.
 
 7. **A finding that rests on a state field → enumerate ALL writers of that field.** One grep for
    the setter, list every write site, ask what each one does to the finding. A writer census often
@@ -186,10 +195,9 @@ source of truth). After such an agent returns, `git status` + `git log` +
 10. **Pre-post pass** (after the draft, before delivering):
    - **Thread skim, one purpose only:** strike from the draft anything the author already answered
      in existing threads. Nothing else about the draft changes — independence stays intact.
-   - **CI self-check, not review content:** one glance at the PR's checks — "could any red check
-     plausibly be caused by this diff?" If yes → investigate before delivering. If no → stay
-     silent about CI; "rebase / re-run stale CI" advice is process noise the merge gate enforces
-     anyway.
+   - **CI.** Recheck the PR's checks once before delivery. Investigate red checks plausibly caused
+     by the diff. Report missing passing evidence only with a material claim it limits. Omit routine
+     status, rerun, and rebase advice.
 
 ## Delivery
 
